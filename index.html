@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anisched — アニメーターのスケジュール帳</title>
+<meta name="description" content="担当カットを話数・工程ごとに登録して、締切と作業予定をひと目で。Windows・macOS・iPad・iPhone・Android・Linux。">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Anisched">
+<meta property="og:description" content="アニメーターのスケジュール帳">
+<meta property="og:type" content="website">
+<!-- One look for every MYOUN site: the page wears Anicel's stylesheet from
+     the same origin, so a change there is a change here — no copy to drift. -->
+<link rel="stylesheet" href="/anicel-site/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23ffffff'/><rect x='5.5' y='7.5' width='21' height='18' rx='1.5' fill='none' stroke='%231f1f1f' stroke-width='2'/><line x1='5.5' y1='12.5' x2='26.5' y2='12.5' stroke='%231f1f1f' stroke-width='2'/><rect x='9' y='16' width='9' height='3' rx='1' fill='%231f1f1f'/><rect x='14' y='20.5' width='9' height='3' rx='1' fill='%23c0392b'/></svg>">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="site-head">
+    <div class="brand">
+      <a class="maker" href="/">MYOUN</a>
+      <a class="wordmark" href="./">Anisched</a>
+    </div>
+    <nav class="site-nav">
+      <a href="updates.html"><span data-lang="ja">更新履歴</span><span data-lang="ko">업데이트 내역</span><span data-lang="en">Updates</span><span data-lang="fr">Mises à jour</span><span data-lang="zhHans">更新记录</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-set-lang="ja" aria-pressed="true">日本語</button>
+      <button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-set-lang="zhHans" aria-pressed="false">中文</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1 data-home="name">Anisched</h1>
+      <p class="lede" data-home="blurb">
+        <span data-lang="ja">担当カットの締切と作業予定を、ひと目で。</span>
+        <span data-lang="ko">맡은 컷의 마감과 작업 예정을 한눈에.</span>
+        <span data-lang="en">The deadlines and plans of the cuts you're on, at a glance.</span>
+        <span data-lang="fr">Les échéances et le planning de vos plans, d'un coup d'œil.</span>
+        <span data-lang="zhHans">负责镜头的截止日期与工作计划，一目了然。</span>
+      </p>
+      <p class="meta" data-home="meta">
+        <span data-lang="ja">開発中・正式リリース前</span>
+        <span data-lang="ko">개발 중 · 정식 출시 전</span>
+        <span data-lang="en">In development · before the official release</span>
+        <span data-lang="fr">En développement · avant la sortie officielle</span>
+        <span data-lang="zhHans">开发中 · 正式发布前</span>
+        <br>Windows · macOS · iPad · iPhone · Android · Linux
+      </p>
+      <p class="made">
+        <span data-lang="ja">いくつもの作品・話数・工程を同時に抱えるフリーランスのアニメーターが、どのカットをいつまでに、今日どれだけ描けばいいかを迷わないように作りました。</span>
+        <span data-lang="ko">여러 작품 · 화 · 공정을 동시에 맡는 프리랜서 애니메이터가, 어떤 컷을 언제까지, 오늘 얼마나 그리면 되는지 헷갈리지 않도록 만들었습니다.</span>
+        <span data-lang="en">Made for freelance animators juggling several titles, episodes and stages at once — so which cuts are due when, and how much to draw today, is never a guess.</span>
+        <span data-lang="fr">Conçu pour les animateurs indépendants qui mènent plusieurs titres, épisodes et étapes à la fois : quels plans rendre quand, et combien dessiner aujourd'hui, sans hésiter.</span>
+        <span data-lang="zhHans">为同时负责多部作品、多集、多道工序的自由动画师而做——哪些镜头何时交、今天该画多少，不再犹豫。</span>
+      </p>
+      <p class="made">
+        <span data-lang="ja">Anisched は、AI と対話しながらコードを書く「バイブコーディング」で作られています。開発者の MYOUN が自ら使いながら改善を続けています。</span>
+        <span data-lang="ko">Anisched 는 AI 와 대화하며 코드를 짜는 「바이브 코딩」으로 만들었습니다. 개발자인 MYOUN 이 직접 쓰면서 계속 고쳐 나가고 있습니다.</span>
+        <span data-lang="en">Anisched is made by vibe coding — writing the code in conversation with an AI. Its developer, MYOUN, uses it and keeps improving it along the way.</span>
+        <span data-lang="fr">Anisched est fait en « vibe coding » : le code s'écrit en dialoguant avec une IA. MYOUN, qui le développe, s'en sert et l'améliore au fil de l'usage.</span>
+        <span data-lang="zhHans">Anisched 以“氛围编程”（与 AI 对话来编写代码）制作。开发者 MYOUN 亲自使用，并在使用中不断改进。</span>
+      </p>
+      <p class="more">
+        <a href="#download"><span data-lang="ja">ダウンロード</span><span data-lang="ko">다운로드</span><span data-lang="en">Download</span><span data-lang="fr">Téléchargement</span><span data-lang="zhHans">下载</span></a>
+        <a href="updates.html"><span data-lang="ja">更新履歴</span><span data-lang="ko">업데이트 내역</span><span data-lang="en">Updates</span><span data-lang="fr">Mises à jour</span><span data-lang="zhHans">更新记录</span></a>
+      </p>
+    </div>
+
+    <section id="what">
+      <h2><span data-lang="ja">できること</span><span data-lang="ko">할 수 있는 것</span><span data-lang="en">What you can do</span><span data-lang="fr">Ce que vous pouvez faire</span><span data-lang="zhHans">能做什么</span></h2>
+      <dl class="facts">
+        <dt><span data-lang="ja">登録</span><span data-lang="ko">등록</span><span data-lang="en">Register</span><span data-lang="fr">Enregistrer</span><span data-lang="zhHans">登记</span></dt>
+        <dd><span data-lang="ja">作品・話数・工程を選び、カット番号の範囲を入れるだけ。欠番を外し、兼用をまとめ、シーン番号（S1 C001）にも対応します。コンテやキャラクターデザインは名前の一覧で。</span><span data-lang="ko">작품 · 화 · 공정을 고르고 컷 번호 범위만 넣으면 됩니다. 결번은 빼고, 겸용은 묶고, 신 번호(S1 C001)도 됩니다. 콘티나 캐릭터디자인은 이름 목록으로.</span><span data-lang="en">Pick the title, episode and stage, and type the range of cut numbers. Skip missing numbers, link shared cuts, number by scene (S1 C001) if the show does. Storyboards and character designs go in as a list of names.</span><span data-lang="fr">Choisissez le titre, l'épisode et l'étape, puis tapez la plage de numéros de plans. Retirez les numéros manquants, liez les plans partagés, numérotez par scène (S1 C001) si la série le fait. Storyboards et designs de personnages s'entrent en liste de noms.</span><span data-lang="zhHans">选择作品、集数和工序，输入镜头号范围即可。可去掉缺号、合并兼用镜头，也支持场次编号（S1 C001）。分镜和角色设计以名称列表登记。</span></dd>
+        <dt><span data-lang="ja">スケジュール表</span><span data-lang="ko">스케줄표</span><span data-lang="en">Schedule chart</span><span data-lang="fr">Tableau planning</span><span data-lang="zhHans">日程表</span></dt>
+        <dd><span data-lang="ja">作品の締切をバーで並べ、日・月・年の表示を切り替えます。バーの右下にはかかる期間（2週3日）。</span><span data-lang="ko">작품 마감을 막대로 늘어놓고 일 · 월 · 연 보기를 바꿉니다. 막대 오른쪽 아래에는 걸리는 기간(2주 3일).</span><span data-lang="en">Deadlines as bars, by day, month or year, each bar saying how long it runs (2w 3d).</span><span data-lang="fr">Les échéances en barres, par jour, mois ou année ; chaque barre indique sa durée (2 sem 3 j).</span><span data-lang="zhHans">以横条排列截止日期，可切换日・月・年视图，横条右下角显示所需时长（2周3天）。</span></dd>
+        <dt><span data-lang="ja">作業予定表</span><span data-lang="ko">작업 예정표</span><span data-lang="en">Plan chart</span><span data-lang="fr">Tableau plan</span><span data-lang="zhHans">工作计划表</span></dt>
+        <dd><span data-lang="ja">自分が並行できる本数のレーンに作業を置いて、いつ何を描くかを決めます。重なればあふれへ。</span><span data-lang="ko">내가 동시에 할 수 있는 만큼의 라인에 작업을 놓고, 언제 무엇을 그릴지 정합니다. 겹치면 넘침으로.</span><span data-lang="en">Lay your work on as many lanes as you can run at once and decide what to draw when; anything that overlaps goes to overflow.</span><span data-lang="fr">Placez votre travail sur autant de lignes que vous pouvez mener de front et décidez quoi dessiner quand ; ce qui se chevauche passe en débordement.</span><span data-lang="zhHans">按自己能并行的数量设置轨道，安排何时画什么；重叠的会移到溢出行。</span></dd>
+        <dt><span data-lang="ja">作業時間</span><span data-lang="ko">작업 시간</span><span data-lang="en">Work time</span><span data-lang="fr">Temps de travail</span><span data-lang="zhHans">工作时间</span></dt>
+        <dd><span data-lang="ja">タイマーで描いた時間を記録し、日ごとの棒グラフやカレンダーで工程・作品・取引先別に見られます。1日の目標も。</span><span data-lang="ko">타이머로 그린 시간을 기록하고, 날짜별 막대나 달력으로 공정 · 작품 · 거래처별로 봅니다. 하루 목표도.</span><span data-lang="en">Track drawing time with the timer and see it by day as bars or a calendar, split by stage, title or client — with a daily goal if you like.</span><span data-lang="fr">Chronométrez votre temps de dessin et voyez-le par jour, en barres ou en calendrier, par étape, titre ou client — avec un objectif quotidien si vous voulez.</span><span data-lang="zhHans">用计时器记录作画时间，按天以柱状图或日历查看，可按工序・作品・客户区分，也可设每日目标。</span></dd>
+        <dt><span data-lang="ja">ファイル</span><span data-lang="ko">파일</span><span data-lang="en">One file</span><span data-lang="fr">Un fichier</span><span data-lang="zhHans">一个文件</span></dt>
+        <dd><span data-lang="ja">すべて端末の中のファイルひとつに保存されます。アカウントもサーバーも要りません。Windows・macOS・iPad・iPhone・Android・Linux で同じファイルを開けます。</span><span data-lang="ko">전부 기기 안의 파일 하나에 저장됩니다. 계정도 서버도 필요 없습니다. Windows · macOS · iPad · iPhone · Android · Linux 에서 같은 파일을 엽니다.</span><span data-lang="en">Everything lives in one file on your device — no account, no server. The same file opens on Windows, macOS, iPad, iPhone, Android and Linux.</span><span data-lang="fr">Tout tient dans un seul fichier sur votre appareil — ni compte, ni serveur. Le même fichier s'ouvre sur Windows, macOS, iPad, iPhone, Android et Linux.</span><span data-lang="zhHans">全部保存在设备里的一个文件中，无需账号和服务器。同一个文件可在 Windows、macOS、iPad、iPhone、Android 和 Linux 上打开。</span></dd>
+      </dl>
+    </section>
+
+    <section id="download">
+      <h2><span data-lang="ja">ダウンロード</span><span data-lang="ko">다운로드</span><span data-lang="en">Download</span><span data-lang="fr">Téléchargement</span><span data-lang="zhHans">下载</span></h2>
+      <p>
+        <span data-lang="ja">Windows・macOS・Android・Linux 版は下のリンクから直接ダウンロードできます。iPad・iPhone 版は TestFlight から入手できます。ファイルはビルドのたびに新しくなります。</span>
+        <span data-lang="ko">Windows · macOS · Android · Linux 판은 아래 링크에서 바로 받습니다. iPad · iPhone 판은 TestFlight 에서 받습니다. 파일은 빌드가 나올 때마다 새것으로 바뀝니다.</span>
+        <span data-lang="en">Download the Windows, macOS, Android and Linux versions straight from the links below; get the iPad and iPhone version through TestFlight. The files are replaced with every build.</span>
+        <span data-lang="fr">Les versions Windows, macOS, Android et Linux se téléchargent directement depuis les liens ci-dessous ; la version iPad et iPhone s'obtient via TestFlight. Les fichiers sont remplacés à chaque build.</span>
+        <span data-lang="zhHans">Windows、macOS、Android 和 Linux 版可从下方链接直接下载，iPad 和 iPhone 版通过 TestFlight 获取。每次出新版本时文件都会更新。</span>
+      </p>
+      <p class="latest" id="latest"></p>
+
+      <table class="platforms">
+        <tr>
+          <td class="os">Windows</td>
+          <td><a data-get="windows"><span data-lang="ja">ダウンロード</span><span data-lang="ko">다운로드</span><span data-lang="en">Download</span><span data-lang="fr">Télécharger</span><span data-lang="zhHans">下载</span></a></td>
+          <td>.zip</td>
+        </tr>
+        <tr>
+          <td class="os">macOS</td>
+          <td><a data-get="macOS"><span data-lang="ja">ダウンロード</span><span data-lang="ko">다운로드</span><span data-lang="en">Download</span><span data-lang="fr">Télécharger</span><span data-lang="zhHans">下载</span></a></td>
+          <td>.zip</td>
+        </tr>
+        <tr>
+          <td class="os">Android</td>
+          <td><a data-get="android"><span data-lang="ja">ダウンロード</span><span data-lang="ko">다운로드</span><span data-lang="en">Download</span><span data-lang="fr">Télécharger</span><span data-lang="zhHans">下载</span></a></td>
+          <td>.apk</td>
+        </tr>
+        <tr>
+          <td class="os">Linux</td>
+          <td><a data-get="linux"><span data-lang="ja">ダウンロード</span><span data-lang="ko">다운로드</span><span data-lang="en">Download</span><span data-lang="fr">Télécharger</span><span data-lang="zhHans">下载</span></a></td>
+          <td>.tar.gz</td>
+        </tr>
+        <tr data-needs="testflight">
+          <td class="os">iPad · iPhone</td>
+          <td><a data-get="testflight">TestFlight</a></td>
+          <td><button class="fold" type="button" aria-expanded="false" aria-controls="testflight-how"><span data-lang="ja">インストール方法</span><span data-lang="ko">설치 방법</span><span data-lang="en">How to install</span><span data-lang="fr">Comment l'installer</span><span data-lang="zhHans">安装方法</span></button></td>
+        </tr>
+        <tr class="fold-body" id="testflight-how" hidden>
+          <td colspan="3">
+            <div class="note">
+              <ol>
+                <li><span data-lang="ja">App Store で TestFlight アプリをダウンロードします。</span><span data-lang="ko">App Store 에서 TestFlight 앱을 받습니다.</span><span data-lang="en">Get the TestFlight app from the App Store.</span><span data-lang="fr">Installez l'application TestFlight depuis l'App Store.</span><span data-lang="zhHans">在 App Store 下载 TestFlight 应用。</span></li>
+                <li><span data-lang="ja"><a data-get="testflight">TestFlight のリンク</a>を開いてテストに参加します。</span><span data-lang="ko"><a data-get="testflight">TestFlight 링크</a>를 열어 테스트에 참가합니다.</span><span data-lang="en">Open the <a data-get="testflight">TestFlight link</a> to join the test.</span><span data-lang="fr">Ouvrez le <a data-get="testflight">lien TestFlight</a> pour rejoindre le test.</span><span data-lang="zhHans">打开 <a data-get="testflight">TestFlight 链接</a>加入测试。</span></li>
+                <li><span data-lang="ja">TestFlight アプリで Anisched をダウンロードします。</span><span data-lang="ko">TestFlight 앱에서 Anisched 를 받습니다.</span><span data-lang="en">Download Anisched in the TestFlight app.</span><span data-lang="fr">Téléchargez Anisched dans l'application TestFlight.</span><span data-lang="zhHans">在 TestFlight 应用中下载 Anisched。</span></li>
+              </ol>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p style="margin:0">© MYOUN</p>
+  </footer>
+</div>
+
+<script src="site.js"></script>
+<script>
+  // Where the builds are: each build of the app repository publishes a GitHub
+  // release (tag build-<n>, files Anisched-<platform>-<n>.*), and the newest
+  // one is asked for here, so this page never needs touching for a build.
+  // iPad · iPhone go through the public TestFlight invitation; until it is
+  // set, its row stays hidden.
+  const TESTFLIGHT = '';
+  const GET = { windows: null, macOS: null, android: null, linux: null, testflight: TESTFLIGHT || null };
+  const FILE = { windows: /windows.*\.zip$/i, macOS: /mac.*\.zip$|\.zip$/i, android: /\.apk$/i, linux: /linux.*\.tar\.gz$/i };
+  const link = () => document.querySelectorAll('[data-get]').forEach((a) => {
+    const url = GET[a.dataset.get];
+    if (url) a.href = url; else a.removeAttribute('href');
+  });
+  document.querySelectorAll('[data-needs="testflight"]').forEach((row) => { row.hidden = !TESTFLIGHT; });
+  link();
+  (async () => {
+    const rel = await AnischedSite.latest();
+    if (!rel) return;
+    const assets = rel.assets || [];
+    for (const [platform, re] of Object.entries(FILE)) {
+      const hit = assets.find((x) => re.test(x.name) && (platform !== 'macOS' || !/windows|linux/i.test(x.name)));
+      if (hit) GET[platform] = hit.browser_download_url;
+    }
+    link();
+    document.getElementById('latest').innerHTML = AnischedSite.buildLine(rel);
+  })();
+  document.querySelectorAll('button.fold').forEach((button) => {
+    const body = document.getElementById(button.getAttribute('aria-controls'));
+    button.addEventListener('click', () => {
+      body.hidden = !body.hidden;
+      button.setAttribute('aria-expanded', String(!body.hidden));
+    });
+  });
+</script>
+</body>
+</html>
