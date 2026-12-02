@@ -36,6 +36,10 @@
   const apply = (lang) => {
     document.documentElement.lang = tagOf(lang);
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
+    document.querySelectorAll('img[data-shot]').forEach((img) => {
+      img.src = `shots/${lang}/${img.dataset.shot}.webp`;
+      img.alt = img.closest('figure').querySelector(`[data-lang="${lang}"]`).textContent;
+    });
     try { localStorage.setItem(KEY, lang); } catch (_) {}
   };
   buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.setLang)));
@@ -50,6 +54,13 @@
     else if (!reader.startsWith('ja')) first = 'en';
   } catch (_) {}
   apply(first);
+
+  // A step of the row of screens per press, as a swipe would.
+  const track = document.querySelector('.shots-track');
+  document.querySelectorAll('[data-shots]').forEach((b) => b.addEventListener('click', () => {
+    const step = track.querySelector('.shot').getBoundingClientRect().width + 16;
+    track.scrollBy({ left: Number(b.dataset.shots) * step, behavior: 'smooth' });
+  }));
 
   // The app repository's releases: one per build, tag build-<n>, its notes a
   // "## <language>" section each (release/whats_new.md in the app repository).

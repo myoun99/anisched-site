@@ -57,6 +57,49 @@
       </p>
     </div>
 
+    <!-- The app's own screens in each language (tool/capture/site_shots_test.dart
+         in the app repository shoots them; shots/<language>/<scene>.webp). -->
+    <div class="shots">
+      <div class="shots-nav">
+        <button type="button" data-shots="-1" aria-label="Previous">←</button>
+        <button type="button" data-shots="1" aria-label="Next">→</button>
+      </div>
+      <div class="shots-track">
+        <figure class="shot" style="--ar:1.778">
+          <img data-shot="1-schedule" width="1920" height="1080" alt="">
+          <figcaption><span data-lang="ja">スケジュール表：カードの制作日程をバーで。休日と予定は目盛りに</span><span data-lang="ko">스케줄표: 카드마다 제작 일정을 막대로, 쉬는 날과 일정은 눈금에</span><span data-lang="en">Schedule: every card&#x27;s production dates as bars, rest days and events on the ruler</span><span data-lang="fr">Planning : les dates de production de chaque carte en barres, repos et événements sur la règle</span><span data-lang="zhHans">日程表：每张卡片的制作日程以条形显示，休息日和事件标在刻度上</span></figcaption>
+        </figure>
+        <figure class="shot" style="--ar:1.778">
+          <img data-shot="2-plan" width="1920" height="1080" alt="" loading="lazy">
+          <figcaption><span data-lang="ja">作業予定表：自分の作業期間を並行ラインに。入りきらないものは溢れへ</span><span data-lang="ko">작업 예정표: 내 작업 기간을 병행 라인에, 넘치는 것은 넘침으로</span><span data-lang="en">Work plan: your own periods on parallel lines; what does not fit goes to overflow</span><span data-lang="fr">Plan de travail : vos périodes sur des lignes parallèles ; le surplus va au débordement</span><span data-lang="zhHans">工作计划表：自己的工作期间排在并行线上，放不下的进入溢出</span></figcaption>
+        </figure>
+        <figure class="shot" style="--ar:1.778">
+          <img data-shot="3-register" width="1920" height="1080" alt="" loading="lazy">
+          <figcaption><span data-lang="ja">登録：作品・話数・工程を選び、カットを範囲で・一つずつ・兼用で</span><span data-lang="ko">등록: 작품·화·공정을 고르고 컷을 범위로, 하나씩, 겸용으로</span><span data-lang="en">Add: pick the work, episode and stages, then cuts by range, one by one or shared</span><span data-lang="fr">Ajouter : choisissez l&#x27;œuvre, l&#x27;épisode et les étapes, puis les plans par plage, un à un ou partagés</span><span data-lang="zhHans">登记：选择作品、集数和工序，按范围、逐个或兼用添加镜头</span></figcaption>
+        </figure>
+        <figure class="shot" style="--ar:1.778">
+          <img data-shot="4-list" width="1920" height="1080" alt="" loading="lazy">
+          <figcaption><span data-lang="ja">リスト：カードごとの締切とペースを一目で。開くと日程・予定・カット</span><span data-lang="ko">목록: 카드마다 마감과 속도를 한눈에, 펼치면 일정·계획·컷</span><span data-lang="en">List: each card&#x27;s deadline and pace at a glance; open it for dates, plan and cuts</span><span data-lang="fr">Liste : l&#x27;échéance et le rythme de chaque carte ; ouvrez-la pour les dates, le plan et les plans</span><span data-lang="zhHans">列表：一眼看到每张卡片的截止和进度，展开查看日程、计划和镜头</span></figcaption>
+        </figure>
+        <figure class="shot" style="--ar:1.778">
+          <img data-shot="5-time" width="1920" height="1080" alt="" loading="lazy">
+          <figcaption><span data-lang="ja">作業時間：日・週・月ごとの時間を一日の目標と。日を開くと内訳</span><span data-lang="ko">작업 시간: 일·주·월별 시간을 하루 목표와 함께, 하루를 펼치면 내역</span><span data-lang="en">Work time: hours by day, week or month against your daily goal; a day opens into its stretches</span><span data-lang="fr">Temps de travail : heures par jour, semaine ou mois face à l&#x27;objectif ; un jour s&#x27;ouvre en détail</span><span data-lang="zhHans">工作时间：按日、周、月对照每日目标，展开某天查看明细</span></figcaption>
+        </figure>
+        <figure class="shot" style="--ar:1.778">
+          <img data-shot="6-dashboard" width="1920" height="1080" alt="" loading="lazy">
+          <figcaption><span data-lang="ja">ダッシュボード：今日の作業・次の締切・今週の時間を一画面に</span><span data-lang="ko">대시보드: 오늘 할 일, 다가오는 마감, 이번 주 시간을 한 화면에</span><span data-lang="en">Dashboard: today&#x27;s work, what is due next and the week&#x27;s time on one screen</span><span data-lang="fr">Tableau de bord : le travail du jour, les prochaines échéances et le temps de la semaine</span><span data-lang="zhHans">仪表板：今天的工作、即将到来的截止和本周时间尽在一屏</span></figcaption>
+        </figure>
+        <figure class="shot" style="--ar:1.778">
+          <img data-shot="7-year" width="1920" height="1080" alt="" loading="lazy">
+          <figcaption><span data-lang="ja">年表示：スケジュールを一年まるごと、年ごとの帯で</span><span data-lang="ko">연 보기: 스케줄을 한 해 통째로, 해마다 한 띠</span><span data-lang="en">Year view: the whole year of the schedule, a band a year</span><span data-lang="fr">Vue annuelle : toute l&#x27;année du planning, une bande par année</span><span data-lang="zhHans">年视图：整年日程，一年一条</span></figcaption>
+        </figure>
+        <figure class="shot" style="--ar:1.778">
+          <img data-shot="8-stages" width="1920" height="1080" alt="" loading="lazy">
+          <figcaption><span data-lang="ja">工程：作品の工程リストと担当する工程を一行ずつ編集</span><span data-lang="ko">공정: 작품의 공정 목록과 내가 맡는 공정을 한 줄씩 편집</span><span data-lang="en">Stages: a work&#x27;s stage list and the stages you take on, edited line by line</span><span data-lang="fr">Étapes : la liste d&#x27;étapes d&#x27;une œuvre et vos étapes, modifiées ligne par ligne</span><span data-lang="zhHans">工序：逐行编辑作品的工序列表和我负责的工序</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
     <section id="what">
       <h2><span data-lang="ja">できること</span><span data-lang="ko">할 수 있는 것</span><span data-lang="en">What you can do</span><span data-lang="fr">Ce que vous pouvez faire</span><span data-lang="zhHans">能做什么</span></h2>
       <dl class="facts">
@@ -129,7 +172,11 @@
 </div>
 
 <script src="site.js"></script>
+<!-- A shot opens at its own size on a click: Anicel's picture view, from the same origin. -->
+<script src="/anicel-site/picture-view.js"></script>
 <script>
+  if (window.AnicelPictureView) AnicelPictureView.watch('.shot img');
+
   // Where the builds are: each build of the app repository publishes a GitHub
   // release (tag build-<n>, files Anisched-<platform>-<n>.*), and the newest
   // one is asked for here, so this page never needs touching for a build.
