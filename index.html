@@ -152,7 +152,7 @@
   // one is asked for here, so this page never needs touching for a build.
   // iPad · iPhone go through the public TestFlight invitation; until it is
   // set, its row stays hidden.
-  const TESTFLIGHT = '';
+  const TESTFLIGHT = 'https://testflight.apple.com/join/ZjyX9FDM';
   const GET = { windows: null, macOS: null, android: null, linux: null, testflight: TESTFLIGHT || null };
   const FILE = { windows: /windows.*\.zip$/i, macOS: /mac.*\.zip$|\.zip$/i, android: /\.apk$/i, linux: /linux.*\.tar\.gz$/i };
   const link = () => document.querySelectorAll('[data-get]').forEach((a) => {
