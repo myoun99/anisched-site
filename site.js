@@ -9,6 +9,7 @@
   // The head and foot of every page, written once here (the pages carry an
   // empty <header data-site-head> and <footer data-site-foot>).
   const WORDS = {
+    guide: { ja: '使い方', ko: '사용법', en: 'Guide', fr: 'Guide', zhHans: '使用说明' },
     updates: { ja: '更新履歴', ko: '업데이트 내역', en: 'Updates', fr: 'Mises à jour', zhHans: '更新记录' },
     privacy: { ja: 'プライバシーポリシー', ko: '개인정보처리방침', en: 'Privacy', fr: 'Confidentialité', zhHans: '隐私政策' },
     home: { ja: 'ホーム', ko: '홈', en: 'Home', fr: 'Accueil', zhHans: '首页' },
@@ -20,7 +21,7 @@
     head.className = 'site-head';
     head.innerHTML =
       '<div class="brand"><a class="maker" href="/">MYOUN</a><a class="wordmark" href="./">Anisched</a></div>' +
-      `<nav class="site-nav"><a href="updates.html">${say('updates')}</a></nav>` +
+      `<nav class="site-nav"><a href="guide/">${say('guide')}</a><a href="updates.html">${say('updates')}</a></nav>` +
       '<div class="lang-switch" role="group" aria-label="Language">' +
       LANGS.map((l) => `<button type="button" data-set-lang="${l}" aria-pressed="false">${NAMES[l]}</button>`).join('') +
       '</div>';
@@ -29,7 +30,7 @@
   if (foot) {
     foot.className = 'site-foot';
     foot.innerHTML = '<p style="margin:0">© MYOUN</p>' +
-      `<nav><a href="./">${say('home')}</a><a href="updates.html">${say('updates')}</a><a href="privacy.html">${say('privacy')}</a></nav>`;
+      `<nav><a href="./">${say('home')}</a><a href="guide/">${say('guide')}</a><a href="updates.html">${say('updates')}</a><a href="privacy.html">${say('privacy')}</a></nav>`;
   }
 
   const buttons = document.querySelectorAll('[data-set-lang]');

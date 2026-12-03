@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anisched — Guide</title>
+<meta name="description" content="Anisched guide / 使い方 / 사용법">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+<style>
+  /* GitHub's editor pastes a screenshot as <img width height>; the theme
+     caps only the width, so a wide one came out squashed. */
+  .markdown-section img[height] { height: auto; }
+  /* The shortcut pages write keys as <kbd>; the theme leaves it plain,
+     so a key would read as ordinary text in the table. */
+  .markdown-section kbd {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0 .4em;
+    border: 1px solid #c9ced3;
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: #f6f8fa;
+    color: #34495e;
+    font-family: inherit;
+    font-size: .85em;
+    line-height: 1.7;
+    text-align: center;
+    white-space: nowrap;
+  }
+  /* The shortcut pages' tables, one per group of keys, are the tables whose
+     last column holds the keys: given the same column widths they line up
+     and read as one list. Every other page's tables size to their words. */
+  .markdown-section table:has(td:last-child kbd) th:first-child,
+  .markdown-section table:has(td:last-child kbd) td:first-child { width: 14em; }
+  .markdown-section table:has(td:last-child kbd) th:last-child,
+  .markdown-section table:has(td:last-child kbd) td:last-child { width: 17em; }
+  /* A phone is narrower than the two widths together: there each table
+     fits its own words instead of scrolling sideways. */
+  @media (max-width: 640px) {
+    .markdown-section table th,
+    .markdown-section table td { width: auto; }
+  }
+  /* The app's shortcut list writes each key twice, as a PC and as a Mac or
+     an iPad spells it; a class on <html> shows the reader's own (keySpelling
+     below). With no script the PC spelling stays. */
+  html:not(.keys-mac) .markdown-section .k-mac,
+  html.keys-mac .markdown-section .k-pc { display: none; }
+  .keys-bars { display: flex; flex-wrap: wrap; gap: .5em; margin: 0 0 1em; }
+  .markdown-section kbd.k-none { border-style: dashed; color: #9aa5ae; }
+  /* A button's face in a table row: the picture is the button itself, at
+     the size it stands in the app. */
+  .markdown-section td img.icon { height: 34px; width: auto; max-width: none; vertical-align: middle; border-radius: 6px; }
+  /* Buttons that stand side by side in the app (1 2 3 4 N) stay in a row. */
+  .markdown-section td:has(> img.icon) { white-space: nowrap; }
+  /* Two panels side by side, each shot at twice its size: shown at its own
+     size, and the shorter one hangs from the top beside the taller. */
+  .markdown-section td { vertical-align: top; }
+  .markdown-section img.panel { display: block; width: 328px; max-width: 100%; }
+  .keys-switch {
+    display: inline-flex;
+    margin: 0;
+    border: 1px solid #c9ced3;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .keys-switch button {
+    padding: .3em 1em;
+    border: 0;
+    background: #fff;
+    color: #34495e;
+    font: inherit;
+    font-size: .85em;
+    cursor: pointer;
+  }
+  .keys-switch button + button { border-left: 1px solid #c9ced3; }
+  .keys-switch button[aria-pressed="true"] { background: #42b983; color: #fff; }
+  /* A phone (유저 10-30 「가이드페이지 폰으로여니 왼쪽 항목들이 안보여」):
+     the theme slides the left menu — and the language buttons, which it
+     moves into the menu there — off the screen, behind a see-through ☰ in
+     the bottom-left corner, where a phone browser keeps its own bar. As
+     most guide sites do, the menu opens from a bar across the top, named
+     in the page's language. */
+  @media screen and (max-width: 768px) {
+    .sidebar-toggle,
+    body.close .sidebar-toggle {
+      top: 0;
+      bottom: auto;
+      left: 0;
+      right: 0;
+      width: auto;
+      height: 44px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, .97);
+      border-bottom: 1px solid #e5e8eb;
+      transition: none;
+    }
+    .sidebar-toggle::after { content: '目次'; color: #34495e; font-size: 15px; }
+    html:lang(ko) .sidebar-toggle::after { content: '목차'; }
+    html:lang(en) .sidebar-toggle::after { content: 'Contents'; }
+    html:lang(fr) .sidebar-toggle::after { content: 'Sommaire'; }
+    html:lang(zh-Hans) .sidebar-toggle::after { content: '目录'; }
+    .sidebar { padding-top: 44px; }
+    .content { padding-top: 64px; }
+    .markdown-section h1,
+    .markdown-section h2,
+    .markdown-section h3 { scroll-margin-top: 52px; }
+  }
+</style>
+</head>
+<body>
+<!--
+  Anisched's guide, made as Anicel's (anicel-site/guide): one folder per
+  language (ja/, ko/, en/, fr/, zhHans/), the same file names in each. A
+  folder's left menu is its own _sidebar.md; the language buttons are
+  _navbar.md. The pictures come from the app (tool/capture/guide_shots_test
+  in the app's repository): a language's own in <lang>/img/, a button that
+  is only an icon once in img/. Nothing is built: the browser renders the
+  Markdown when a page opens.
+-->
+<div id="app"></div>
+<script>
+  // The site's own language choice: the front page and the guide keep the
+  // same one (site.js stores it under this key).
+  var LANG_SAVED = 'anicel-lang';
+
+  // The bare address opens in the language picked on the site, else the
+  // reader's own, English otherwise; a language picked here is kept.
+  function openInReadersLanguage(hook) {
+    hook.init(function () {
+      var h = location.hash;
+      if (h && h !== '#/') return;
+      var saved = null;
+      try { saved = localStorage.getItem(LANG_SAVED); } catch (_) {}
+      var l = (navigator.language || '').toLowerCase();
+      var pick = /^(ja|ko|en|fr|zhHans)$/.test(saved || '') ? saved :
+        l.indexOf('ko') === 0 ? 'ko' : l.indexOf('ja') === 0 ? 'ja' :
+        l.indexOf('fr') === 0 ? 'fr' : l.indexOf('zh') === 0 ? 'zhHans' : 'en';
+      location.replace('#/' + pick + '/');
+    });
+    hook.doneEach(function () {
+      var m = /^#\/(ja|ko|en|fr|zhHans)\//.exec(location.hash);
+      if (!m) return;
+      document.documentElement.lang = m[1] === 'zhHans' ? 'zh-Hans' : m[1];
+      try { localStorage.setItem(LANG_SAVED, m[1]); } catch (_) {}
+    });
+  }
+
+  // A key reads the way the reader's own computer spells it: ⌘ and ⇧ on a
+  // Mac or an iPad, Ctrl and Shift elsewhere. A page writes both
+  // (<kbd class="k-pc">, <kbd class="k-mac">); this shows one, and a pick
+  // from the switch above the keys is kept.
+  var KEYS_SAVED = 'anisched-guide-keys';
+
+  function readerOnApple() {
+    var p = (navigator.userAgentData && navigator.userAgentData.platform) ||
+      navigator.platform || '';
+    return /mac|iphone|ipad|ipod/i.test(p);
+  }
+
+  function showKeys(which) {
+    document.documentElement.classList.toggle('keys-mac', which === 'mac');
+    var buttons = document.querySelectorAll('.keys-switch button[data-keys]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-pressed',
+        buttons[i].getAttribute('data-keys') === which ? 'true' : 'false');
+    }
+  }
+
+  function keySpelling(hook) {
+    var which = null;
+    try { which = localStorage.getItem(KEYS_SAVED); } catch (_) {}
+    if (which !== 'mac' && which !== 'pc') which = readerOnApple() ? 'mac' : 'pc';
+    hook.doneEach(function () {
+      var section = document.querySelector('.markdown-section');
+      if (!section || !section.querySelector('kbd.k-pc')) { showKeys(which); return; }
+      var bar = document.createElement('div');
+      bar.className = 'keys-bars';
+      var sw = document.createElement('div');
+      sw.className = 'keys-switch';
+      [['pc', 'Windows'], ['mac', 'Mac']].forEach(function (pair) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = pair[1];
+        b.setAttribute('data-keys', pair[0]);
+        b.addEventListener('click', function () {
+          which = pair[0];
+          try { localStorage.setItem(KEYS_SAVED, which); } catch (_) {}
+          showKeys(which);
+        });
+        sw.appendChild(b);
+      });
+      bar.appendChild(sw);
+      var after = section.querySelector('h1 + p') || section.querySelector('h1');
+      after.parentNode.insertBefore(bar, after.nextSibling);
+      showKeys(which);
+    });
+  }
+
+  window.$docsify = {
+    name: 'Anisched',
+    nameLink: '../',
+    loadNavbar: true,
+    loadSidebar: true,
+    mergeNavbar: true,
+    subMaxLevel: 2,
+    auto2top: true,
+    requestHeaders: { 'cache-control': 'max-age=0' },
+    search: {
+      paths: 'auto',
+      maxAge: 0,
+      namespace: 'anisched-guide',
+      placeholder: {
+        '/ja/': '検索', '/ko/': '검색', '/en/': 'Search',
+        '/fr/': 'Rechercher', '/zhHans/': '搜索',
+      },
+      noData: {
+        '/ja/': '見つかりません', '/ko/': '결과 없음', '/en/': 'No results',
+        '/fr/': 'Aucun résultat', '/zhHans/': '未找到结果',
+      },
+    },
+    plugins: [openInReadersLanguage, keySpelling],
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+<!-- A screenshot is as wide as the app's window and the page column is
+     not; a click opens it at full size (the same viewer as Anicel's). -->
+<script src="/anicel-site/picture-view.js"></script>
+<script>AnicelPictureView.watch(".markdown-section img:not([data-no-zoom])");</script>
+</body>
+</html>

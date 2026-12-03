@@ -1,0 +1,3 @@
+- [About Anisched](/en/)
+- [Getting started](/en/start)
+- [The screen](/en/screen)

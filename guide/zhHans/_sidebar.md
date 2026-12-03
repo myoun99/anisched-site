@@ -1,0 +1,3 @@
+- [关于 Anisched](/zhHans/)
+- [开始使用](/zhHans/start)
+- [画面组成](/zhHans/screen)

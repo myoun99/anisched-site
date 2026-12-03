@@ -1,0 +1,3 @@
+- [Anisched について](/ja/)
+- [はじめて使う](/ja/start)
+- [画面の構成](/ja/screen)

@@ -1,0 +1,3 @@
+- [À propos d'Anisched](/fr/)
+- [Premiers pas](/fr/start)
+- [L'écran](/fr/screen)

@@ -1,0 +1,3 @@
+- [Anisched 소개](/ko/)
+- [처음 시작](/ko/start)
+- [화면 구성](/ko/screen)
